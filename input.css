@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@source "./dist/index.html";
+@source "./dist/app.js";
+@font-face{font-family:Poppins;src:url('./assets/poppins-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url('./assets/poppins-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url('./assets/poppins-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url('./assets/poppins-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Poppins;src:url('./assets/poppins-latin-800-normal.woff2') format('woff2');font-weight:800;font-display:swap}
+@theme {--font-sans:Poppins,Arial,sans-serif;--color-forest:#0e392a;--color-deep:#092e23;--color-leaf:#276342;--color-lime:#dce985;--color-sand:#f5f5eb;--color-ink:#152923;--color-muted:#66736b;}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{font-family:Poppins,Arial,sans-serif;background:#fff;color:#152923}
+::selection{background:#dce985;color:#092e23}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.6}
+button,a,input,textarea,select{outline-offset:4px}
+a:focus-visible,button:focus-visible{outline:2px solid #5c8b44}
+.container-shell{width:min(100% - 80px,1280px);margin-inline:auto}
+header{position:sticky;top:0;z-index:30;box-shadow:0 4px 18px #092e230a}
+.logo-mark{display:grid;place-items:center;position:relative;background:#dce985;color:#143b2b;width:46px;height:46px;border-radius:6px 14px 6px 14px;box-shadow:inset 0 0 0 1px #163b2b15}
+.logo-mark svg{width:30px;height:30px;stroke-width:2.4}
+.nav-link{position:relative;font-size:14px;font-weight:500;color:#344a41;transition:color .2s}
+.nav-link:hover,.nav-link.active{color:#1b6844}
+.nav-link.active::after{content:'';height:3px;background:#75a252;position:absolute;bottom:-11px;left:0;right:0;border-radius:8px}
+.primary-btn,.secondary-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:13px 22px;border-radius:7px;font-weight:600;font-size:14px;transition:transform .2s,background .2s,box-shadow .2s}
+.primary-btn{background:#dce985;color:#17392a;border:1px solid #dce985}
+.primary-btn:hover{background:#e9f3a6;box-shadow:0 8px 25px #123e2720;transform:translateY(-2px)}
+.dark-btn{background:#163d2d;color:white;border-color:#163d2d}
+.dark-btn:hover{background:#286548;color:white}
+.secondary-btn{border:1px solid #ffffff80;color:#fff;background:#0e392a30}
+.secondary-btn:hover{background:#ffffff25;transform:translateY(-2px)}
+.hero{position:relative;min-height:650px;isolation:isolate;overflow:hidden;background:#163d2d url('./assets/hero.webp') center 48%/cover no-repeat}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#082c23f2 0,#082c23db 22%,#082c23a5 45%,#092f2338 65%,transparent 100%);z-index:-1}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#082c2375,transparent 38%);z-index:-1}
+.hero-content{padding:88px 0 112px;max-width:740px}
+.hero h1{font-size:clamp(42px,5.3vw,78px);line-height:1.045;letter-spacing:-.05em;font-weight:700;text-wrap:balance}
+.hero-caption{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.hero-location{position:absolute;bottom:24px;right:max(40px,calc((100% - 1280px)/2));background:#12372585;border:1px solid #ffffff35;backdrop-filter:blur(12px);padding:14px 18px;border-radius:8px;color:white}
+.value-band{background:#123b2d;color:white;border-bottom:1px solid #dfebbd}
+.value-item{display:flex;align-items:center;gap:15px;padding:22px 0}
+.value-item:not(:last-child){border-right:1px solid #ffffff25}
+.value-icon{display:grid;place-items:center;flex:none;background:#ffffff12;color:#dce985;border:1px solid #ffffff1b;width:45px;height:45px;border-radius:50%}
+.section-label{text-transform:uppercase;color:#376747;font-size:12px;font-weight:700;letter-spacing:.16em;display:inline-flex;align-items:center;gap:8px}
+.section-title{font-size:clamp(31px,3.6vw,51px);font-weight:700;line-height:1.15;letter-spacing:-.045em;text-wrap:balance}
+.filter-btn{display:flex;gap:7px;align-items:center;white-space:nowrap;padding:10px 16px;font-weight:500;font-size:13px;color:#395347;border:1px solid #dae4d8;border-radius:6px;background:white;transition:background .2s,color .2s}
+.filter-btn[aria-pressed="true"]{background:#163d2d;border-color:#163d2d;color:white}
+.filter-btn:hover:not([aria-pressed="true"]){background:#edf2e6}
+.product-card{border:1px solid #dce5dc;border-radius:10px;overflow:hidden;background:white;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;min-width:0}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #15392613}
+.product-image{aspect-ratio:1.28;background-image:url('./assets/commodities.webp');background-size:400% 300%;background-repeat:no-repeat;background-color:#c7c3a7;width:100%;position:relative}
+.product-image::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #0000000c;pointer-events:none}
+.product-card .category{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#397251}
+.product-card h3{font-size:20px;letter-spacing:-.025em;font-weight:600;line-height:1.3}
+.card-button{font-size:13px;font-weight:600;color:#266140;display:flex;align-items:center;gap:8px;padding:7px 0}
+.card-button:hover{text-decoration:underline}
+.add-icon{display:grid;place-items:center;width:36px;height:36px;background:#f1f5e9;color:#214c34;border:1px solid #d9e3ce;border-radius:6px;transition:background .2s}
+.add-icon[aria-pressed="true"]{background:#dce985;border-color:#baca68}
+.add-icon:hover{background:#dce985}
+.about-photo{min-height:450px;background:#123b2d url('./assets/about.webp') 50% 50%/cover no-repeat;position:relative;border-radius:12px}
+.established{position:absolute;bottom:24px;left:24px;background:#dce985;color:#193d2d;padding:20px 24px;border-radius:8px;box-shadow:0 10px 35px #0003}
+.pillar{padding:20px 0;border-top:1px solid #d7e1d3;display:flex;align-items:start;gap:16px}
+.pillar-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:7px;background:#e8f0df;color:#2e6946}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.process-card{border:1px solid #ffffff30;border-radius:8px;background:#ffffff09;padding:26px 24px}
+.process-card svg{color:#dce985}
+.team-img{height:260px;overflow:hidden;background:#eef2e8;border-radius:9px 9px 0 0;position:relative}
+.team-img img{width:100%;height:100%;object-fit:cover}
+.team-img.chair img{position:absolute;top:-60%;height:auto;min-height:190%;object-fit:unset}
+.team-img.temi img{object-position:center 40%}
+.contact-panel{background:#f4f6ec;border:1px solid #dce5d7;border-radius:12px;padding:30px}
+.field-label{display:block;font-weight:600;font-size:13px;margin-bottom:7px;color:#263f33}
+.form-input{width:100%;padding:13px 13px;border:1px solid #cdd9cc;border-radius:6px;background:white;color:#152923;font-size:14px;outline:none;transition:border .2s}
+.form-input:focus{border-color:#35734a;box-shadow:0 0 0 3px #98b68d30}
+textarea.form-input{resize:vertical;min-height:100px}
+.form-input::placeholder{color:#859389}
+.selection-chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#214c34;background:#e8f0dd;border:1px solid #d2e1c6;padding:6px 10px;border-radius:4px}
+.selection-chip button{display:grid;place-items:center}
+dialog{width:min(620px,calc(100% - 28px));border:0;border-radius:14px;padding:0;max-height:90vh;overflow:auto;margin:auto;box-shadow:0 28px 90px #0005;color:#152923;background:white}
+dialog::backdrop{background:#0b291dbb;backdrop-filter:blur(3px)}
+dialog .modal-img{aspect-ratio:1.55}
+.toast{position:fixed;z-index:70;right:20px;bottom:22px;max-width:calc(100vw - 40px);font-size:14px;background:#0e392a;color:white;padding:14px 18px;border:1px solid #ffffff30;border-radius:9px;box-shadow:0 8px 40px #0002;transition:opacity .25s,transform .25s}
+.toast.hidden{display:block;visibility:hidden;opacity:0;transform:translateY(10px)}
+.footer-link{display:block;color:#d1ded4;font-size:14px;line-height:1.5;padding:5px 0}
+.footer-link:hover{color:#dce985}
+@media(max-width:1023px){.container-shell{width:calc(100% - 48px)}.hero{min-height:590px}.hero-content{max-width:640px}.hero h1{font-size:clamp(40px,6.6vw,67px)}.value-item{border:0!important}.hero-location{right:24px}.about-photo{min-height:350px}.process-grid{grid-template-columns:1fr}}
+@media(max-width:639px){.container-shell{width:calc(100% - 32px)}.hero{min-height:620px;background-position:67% center}.hero::before{background:linear-gradient(90deg,#082c23ed,#082c23b2 65%,#082c2366)}.hero-content{padding:76px 0 100px}.hero h1{font-size:clamp(39px,10vw,57px);letter-spacing:-.045em}.hero-caption{font-size:11px;letter-spacing:.08em}.hero-location{right:16px;bottom:20px;padding:10px 12px}.value-band .grid{gap:0}.value-item{padding:14px 0;gap:12px}.value-item:not(:last-child){border-bottom:1px solid #ffffff25!important}.value-icon{width:38px;height:38px}.value-item:first-child{padding-top:16px}.section-title{font-size:35px}.contact-panel{padding:18px}.product-card h3{font-size:17px}.product-card .category{font-size:10px}.product-card .card-button{font-size:12px}.card-button svg{display:none}.product-image{aspect-ratio:1.1}.team-img{height:235px}.team-img.chair img{top:-46%}.team-img.temi img{object-position:50% 40%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.staff-row{display:flex;align-items:center;gap:16px;padding:18px 0}.staff-row:not(:last-child){border-bottom:1px solid #dce5d8}.staff-row:first-child{padding-top:0}.staff-row:last-child{padding-bottom:0}.staff-avatar{background-image:url('./assets/team-reference.webp');background-size:450% auto;background-repeat:no-repeat;border-radius:50%;width:82px;height:82px;flex-shrink:0;border:2px solid #d8e4d0}.staff-avatar.elizabeth{background-position:34% 13.25%}.staff-avatar.onifade{background-position:65.3% 13.25%}.staff-avatar.sarumi{background-position:96.7% 13.25%}.team-img{height:310px}.team-img.chair img{top:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 54%}.team-img.temi img{object-position:50% 39%}.section-label.text-lime,.text-lime.section-label{color:#dce985}
+@media(max-width:1023px){#teamGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#teamGrid>div:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.staff-row{padding:0!important;border:0!important}.staff-avatar{width:65px;height:65px}}
+@media(max-width:639px){#teamGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#teamGrid>article .p-5{padding:14px}.team-img{height:210px}.team-img.chair img{object-position:50% 54%}#teamGrid>div:last-child{grid-template-columns:1fr;gap:0}.staff-row{padding:14px 0!important}.staff-row:not(:last-child){border-bottom:1px solid #dce5d8!important}.staff-row:first-child{padding-top:0!important}.staff-row:last-child{padding-bottom:0!important}.hero-caption{max-width:100%}}
+
+/* Restrained entrance and interaction motion; reduced-motion preferences are honoured. */
+@keyframes soft-enter{from{opacity:.78;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes soft-fade{from{opacity:.75}to{opacity:1}}
+@keyframes dialog-enter{from{opacity:.8;transform:translateY(7px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-content>*,.hero-location{animation:soft-enter .65s cubic-bezier(.2,.7,.2,1) both}
+  .hero-content> :nth-child(2){animation-delay:.08s}
+  .hero-content> :nth-child(3){animation-delay:.16s}
+  .hero-content> :nth-child(4){animation-delay:.24s}
+  .hero-location{animation-delay:.3s}
+  .motion-revealed{animation:soft-enter .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--reveal-delay,0ms)}
+  dialog[open]{animation:dialog-enter .23s ease-out both}
+  #mobileNav.flex{animation:soft-enter .22s ease-out both}
+  .logo-mark{transition:transform .25s ease}
+  a:hover .logo-mark{transform:translateY(-2px)}
+  .staff-row,.process-card,.pillar-icon,.value-icon{transition:background-color .22s ease,transform .22s ease}
+  .process-card:hover{transform:translateY(-3px);background-color:#ffffff10}
+  .staff-row:hover .staff-avatar{transform:scale(1.035)}
+  .staff-avatar{transition:transform .25s ease}
+  .pillar:hover .pillar-icon,.value-item:hover .value-icon{transform:translateY(-2px)}
+}
+@media(640px <= width <= 1023px){#teamGrid>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Vision, mission and executive profiles */
+.vision-panel{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.vision-icon{display:grid;place-items:center;color:#dce985;background:#ffffff15;border:1px solid #ffffff22;border-radius:10px;width:52px;height:52px}
+.mission-list{display:grid;gap:0}
+.mission-list li{display:flex;gap:14px;align-items:center;padding:14px 0;color:#344e3e;line-height:1.65}
+.mission-list li:first-child{padding-top:0}
+.mission-list li:last-child{padding-bottom:0}
+.mission-list li:not(:last-child){border-bottom:1px solid #dce5d8}
+.mission-list li .pillar-icon{width:38px;height:38px}
+#teamGrid.leadership-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.leadership-card{border:1px solid #dce5d8;border-radius:10px;overflow:hidden;background:white;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+.leadership-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #15392610}
+.leadership-card .team-img{height:285px;flex:none;border-radius:0}
+.leadership-card .team-img.olayinka img{object-position:50% 26%}
+.leadership-card .team-img.sarumi-portrait img{object-position:50% 36%}
+.leadership-body{padding:19px;display:flex;flex-direction:column;flex:1}
+.profile-button{margin-top:auto;padding-top:15px;display:flex;align-items:center;gap:8px;color:#2b6545;font-weight:600;font-size:13px;text-align:left}
+.profile-button:hover{text-decoration:underline}
+.profile-modal-heading{display:flex;gap:20px;align-items:center;background:#123b2d;padding:30px;color:white;position:relative}
+.profile-avatar{display:block;flex:none;overflow:hidden;height:90px;width:90px;border:3px solid #dce985;border-radius:50%;background:#fff}
+.profile-avatar img{height:100%;width:100%;object-fit:cover;object-position:50% 40%}
+.profile-avatar.chair img{object-position:50% 54%}
+.profile-avatar.temi img{object-position:50% 43%}
+.profile-avatar.olayinka img{object-position:50% 18%}
+.profile-avatar.sarumi-portrait img{object-position:50% 33%}
+@media(max-width:1023px){#teamGrid.leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media(max-width:639px){#teamGrid.leadership-grid{gap:12px}.leadership-card .team-img{height:190px}.leadership-body{padding:14px}.leadership-body h3{font-size:16px}.leadership-body p{font-size:12px}.profile-button{font-size:12px}.profile-modal-heading{padding:25px 20px;gap:14px}.profile-avatar{width:70px;height:70px}}
+
+/* Refined portrait framing across desktop, tablet and mobile. */
+.leadership-card .team-img.chair img{object-position:50% 51%}
+.leadership-card .team-img.temi img{object-position:50% 47%}
+.profile-avatar.chair img{object-position:50% 51%}
+.profile-avatar.temi img{object-position:50% 49%}
+
+/* A calm cinematic entrance, richer scroll motion and responsive micro-interactions. */
+.hero-media{position:absolute;inset:0;z-index:-2;background-image:inherit;background-position:inherit;background-size:cover;background-repeat:no-repeat;pointer-events:none}
+@keyframes hero-drift{from{transform:scale(1.065)}to{transform:scale(1)}}
+@keyframes hero-intro{from{opacity:.15;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes reveal-rise{from{opacity:.4;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nav-indicator{from{transform:scaleX(.1);opacity:.3}to{transform:scaleX(1);opacity:1}}
+@keyframes profile-entrance{from{opacity:.4;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-media{animation:hero-drift 4.8s cubic-bezier(.15,.5,.3,1) both;transform-origin:70% 45%}
+  .hero-content>*,.hero-location{animation:hero-intro .85s cubic-bezier(.16,.7,.2,1) both}
+  .hero-content> :nth-child(2){animation-delay:.13s}
+  .hero-content> :nth-child(3){animation-delay:.24s}
+  .hero-content> :nth-child(4){animation-delay:.37s}
+  .hero-location{animation:reveal-rise .8s ease .53s both}
+  .motion-revealed{animation:reveal-rise .7s cubic-bezier(.16,.7,.2,1) backwards;animation-delay:var(--reveal-delay,0ms)}
+  .nav-link.active::after{animation:nav-indicator .3s ease-out both;transform-origin:left center}
+  dialog[open]{animation:profile-entrance .34s cubic-bezier(.16,.7,.2,1) both}
+  .product-card,.leadership-card{transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease}
+  .product-card .product-image,.leadership-card .team-img img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .product-card:hover .product-image{transform:scale(1.025)}
+  .leadership-card:hover .team-img img{transform:scale(1.035)}
+  .leadership-card:hover{transform:translateY(-5px)}
+  .filter-btn,.profile-button,.card-button,.primary-btn,.secondary-btn,.selection-chip button,.add-icon{transition:background-color .23s ease,color .23s ease,transform .23s ease,box-shadow .23s ease}
+  .primary-btn:hover,.secondary-btn:hover{transform:translateY(-3px)}
+  .primary-btn:active,.secondary-btn:active,.filter-btn:active,.add-icon:active{transform:scale(.97)}
+  .profile-button svg,.card-button svg,.primary-btn svg,.secondary-btn svg{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+  .profile-button:hover svg,.card-button:hover svg{transform:translateY(-2px)}
+  .primary-btn:hover svg,.secondary-btn:hover svg{transform:rotate(-7deg)}
+  .mission-list .pillar-icon,.process-card svg,.vision-icon{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .mission-list li:hover .pillar-icon,.process-card:hover svg,.vision-panel:hover .vision-icon{transform:translateY(-3px) rotate(-4deg)}
+}
